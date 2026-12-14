@@ -27,31 +27,42 @@ function Home() {
   }
 
   return (
-    <div className="p-8 space-y-8">
-      <section className="space-y-2">
+    <div className="p-8 space-y-8 bg-neutral-200">
+      <h1 className="text-center text-2xl font-bold mb-1">TODO LIST</h1>
+      <section>
+        <div className="bg-neutral-200 space-y-1">
+          {notes.map((note) => {
+            return (
+              <div className="border p-2 rounded" key={note.id}>
+                {note.title}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-2 bg-neutral-200">
+        <h2 className="text-2xl text-center font-bold mb-2">Create todolist</h2>
+        <p className="text-lg  mb-2">Title: </p>
         <input
           placeholder="Title"
-          className="border border-neutral-300 p-2 rounded-lg block w-full"
+          className="border border-neutral-800 p-2 rounded-lg block w-full"
           onChange={(e) => setTitle(e.target.value)}
           value={title}
         />
+        <p className="text-lg mb-2">Content: </p>
         <textarea
           placeholder="Content"
-          className="border border-neutral-300 p-2 rounded-lg block w-full"
+          className="border border-neutral-800 p-2 rounded-lg block w-full"
           onChange={(e) => setContent(e.target.value)}
           value={content}
         ></textarea>
         <button
-          className="bg-indigo-600 text-white p-2 rounded-lg"
+          className="bg-blue-500 text-white p-2 rounded-lg"
           onClick={createNoteHandler}
         >
           Create Note
         </button>
-      </section>
-      <section>
-        {notes.map((note) => {
-          return <div key={note.id}>{note.title}</div>;
-        })}
       </section>
     </div>
   );
